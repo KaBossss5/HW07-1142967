@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1142967 HW07 - OTHELLO</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-easy">
+
+    <div class="app">
+
+        <header class="header">
+            <div>
+                <h1>OTHELLO</h1>
+                <p class="subtitle">HW07 GAME PROJECT</p>
+            </div>
+
+            <button id="soundToggle" class="sound-button">
+                SOUND: ON
+            </button>
+        </header>
+
+        <main class="main-layout">
+
+            <!-- Game Area -->
+            <section class="game-section">
+
+                <div class="score-area">
+
+                    <div class="player-card active" id="humanCard">
+                        <div class="player-icon black-stone"></div>
+                        <div>
+                            <p>PLAYER</p>
+                            <h2 id="blackScore">2</h2>
+                        </div>
+                    </div>
+
+                    <div class="player-card" id="cpuCard">
+                        <div class="player-icon white-stone"></div>
+                        <div>
+                            <p>CPU</p>
+                            <h2 id="whiteScore">2</h2>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="turn-area">
+                    <span id="turnText">YOUR TURN</span>
+                    <span id="difficultyText">EASY</span>
+                </div>
+
+                <div id="board" class="board"></div>
+
+                <p id="message" class="message">
+                    Choose a position to place your stone.
+                </p>
+
+                <div id="resultArea" class="result-area hidden">
+                    <h2 id="resultTitle"></h2>
+                    <p id="resultScore"></p>
+                    <button id="resultRestart" class="primary-button">
+                        PLAY AGAIN
+                    </button>
+                </div>
+
+            </section>
+
+            <!-- Settings Area -->
+            <aside class="settings-section">
+
+                <div class="settings-card">
+
+                    <h2>GAME SETTINGS</h2>
+
+                    <label for="difficultySelect">
+                        CPU DIFFICULTY
+                    </label>
+
+                    <select id="difficultySelect">
+                        <option value="easy">EASY</option>
+                        <option value="normal" selected>NORMAL</option>
+                        <option value="hard">HARD</option>
+                    </select>
+
+                    <button id="startButton" class="primary-button">
+                        START GAME
+                    </button>
+
+                    <button id="restartButton" class="secondary-button">
+                        RESTART
+                    </button>
+
+                    <button id="menuButton" class="secondary-button">
+                        BACK TO SETTINGS
+                    </button>
+
+                    <div class="difficulty-info">
+                        <h3>DIFFICULTY INFO</h3>
+
+                        <p>
+                            EASY<br>
+                            <span>Random moves</span>
+                        </p>
+
+                        <p>
+                            NORMAL<br>
+                            <span>Strategic moves</span>
+                        </p>
+
+                        <p>
+                            HARD<br>
+                            <span>Advanced AI</span>
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="rules-card">
+                    <h3>HOW TO PLAY</h3>
+                    <p>
+                        Place your stone to surround
+                        your opponent's stones.
+                        The surrounded stones will
+                        turn into your color.
+                    </p>
+                    <p>
+                        The player with more stones
+                        at the end wins.
+                    </p>
+                </div>
+
+            </aside>
+
+        </main>
+
+        <footer>
+            <p>OTHELLO GAME | HW07</p>
+        </footer>
+
+    </div>
+
+    <!-- Audio -->
+    <audio id="bgm" src="assets/bgm.mp3" loop></audio>
+    <audio id="putSound" src="assets/put.mp3"></audio>
+    <audio id="flipSound" src="assets/flip.mp3"></audio>
+    <audio id="winSound" src="assets/win.mp3"></audio>
+    <audio id="loseSound" src="assets/lose.mp3"></audio>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
